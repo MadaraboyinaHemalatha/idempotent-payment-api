@@ -7,7 +7,7 @@ Idempotent Payment API using Python FastAPI
 
 This project implements an Idempotent Payment API using Python and FastAPI. It prevents duplicate payment records when the same request is submitted multiple times.
 
-Technologies Used
+## Technologies Used
 
 - Python
 - FastAPI
@@ -15,7 +15,7 @@ Technologies Used
 - Pydantic
 - SQL
 
-Features
+## Features
 
 1. Payment processing using POST API.
 2. Unique idempotency key validation.
@@ -25,36 +25,36 @@ Features
 6. Handles concurrent requests using database transactions.
 7. Supports transaction commit and rollback.
 
-API Endpoint
+## API Endpoint
 
 POST /payment
 
-Sample Request
+## Sample Request
 
 {
 "amount": 500,
 "currency": "INR"
 }
 
-Request Header
+## Request Header
 
 Idempotency-Key: PAY123
 
-Expected Behaviour
+## Expected Behaviour
 
 - First request creates a payment record.
 - Repeated request with the same key returns the previous response.
 - Same key with different payment details returns HTTP 409 Conflict.
 - A different key creates a new payment record.
 
-Database
+## Database
 
 Two tables are used:
 
 - payments
 - idempotency_keys
 
-Execution
+## Execution
 
 Install dependencies:
 
@@ -68,6 +68,6 @@ Open API documentation:
 
 http://127.0.0.1:8000/docs
 
-Conclusion
+## Conclusion
 
 This project demonstrates how idempotency prevents duplicate payment processing during repeated and concurrent API requests.
